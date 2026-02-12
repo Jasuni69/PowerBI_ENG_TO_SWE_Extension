@@ -1,0 +1,40 @@
+{
+  "name": "powerbi-translation-workspace",
+  "displayName": "Power BI Translation Workspace",
+  "description": "Auto-configures Claude Code translation workspace for Power BI .pbip projects. Detects Microsoft's Power BI MCP extension, generates .mcp.json, and copies the translation toolkit.",
+  "version": "1.2.0",
+  "publisher": "JasonNicolini",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Jasuni69/PowerBI_ENG_TO_SWE_Extension"
+  },
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "workspaceContains:**/*.pbip"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "powerbi-translation.setupWorkspace",
+        "title": "Power BI Translation: Setup Workspace"
+      }
+    ]
+  },
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.80.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.3.0"
+  }
+}
